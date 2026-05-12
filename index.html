@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>五十音表ベクトルツール</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="kana-vector.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <h1>五十音表ベクトルツール</h1>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>入力</h2>
+        <label class="input-card">
+          <span class="input-head">ひらがな文字列</span>
+          <input id="sourceInput" type="text" autocomplete="off" spellcheck="false" placeholder="文字列を入力" />
+        </label>
+        <div class="note-row">
+          <div id="inputMeta" class="pill muted">未入力</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>検索設定</h2>
+        <div class="settings-grid">
+          <fieldset class="direction-field">
+            <legend>方向</legend>
+            <div class="segmented">
+              <label>
+                <input type="radio" name="directionMode" value="8" checked />
+                <span>8方向</span>
+              </label>
+              <label>
+                <input type="radio" name="directionMode" value="4" />
+                <span>4方向</span>
+              </label>
+            </div>
+          </fieldset>
+          <label class="field-row short">
+            <span>最大表示件数</span>
+            <input id="maxResults" type="number" min="1" max="50000" value="500" />
+          </label>
+          <button id="searchBtn" type="button" class="search">検索</button>
+        </div>
+        <div id="errorBox" class="error-box" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>辞書選択</h2>
+        <fieldset>
+          <legend>検索対象の辞書（複数選択可）</legend>
+          <div class="dict-groups">
+            <div class="dict-group">
+              <h3>日本語辞書</h3>
+              <div class="dict-grid">
+                <label><input type="checkbox" name="targetDict" value="kobuta" checked /> 仔豚辞書</label>
+                <label><input type="checkbox" name="targetDict" value="general" checked /> 一般語辞書</label>
+                <label><input type="checkbox" name="targetDict" value="item" checked /> イラスト辞書</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="panel">
+        <div class="results-header">
+          <h2>結果</h2>
+          <div class="sort-row">
+            <label for="sortOrder">並び順</label>
+            <select id="sortOrder">
+              <option value="direction">方向順</option>
+              <option value="word">五十音順</option>
+              <option value="dict">辞書順</option>
+            </select>
+          </div>
+        </div>
+        <div class="summary-row">
+          <div id="summary" class="summary-badge">まだ検索していません</div>
+        </div>
+        <div id="results"></div>
+      </section>
+    </main>
+
+    <script src="dict-data.js"></script>
+    <script src="kana-vector.js"></script>
+  </body>
+</html>
